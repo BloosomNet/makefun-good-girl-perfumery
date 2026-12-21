@@ -1,3 +1,9 @@
+"""Write the Good Girl inspired-by kitchen perfume recipe to entry.txt.
+
+The scent oils sum to 6.00 g in a 30.00 g batch, a 20 percent load:
+florals carry the heart while the gourmand base stays underneath.
+"""
+
 import os
 
 RECIPE = """Good Girl, Inspired — Kitchen Perfume, 30.00 g (inspired-by only, not the original)
@@ -8,8 +14,15 @@ Formula (20% scent): perfumer's alcohol 24.00 g. Top: almond 0.90 g, coffee 0.75
 3. Macerate/cure cool/dark 14 days, shake daily week 1; best 3-4 weeks. Label it.
 Safety: flammable, away from flame; never ingest. Patch-test 1 spray inside elbow, wait 24-48 h; stop if red/itchy/burning. Avoid eyes/broken skin; obey supplier skin-safe/IFRA limits; check almond/floral allergy."""
 
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(RECIPE + "\n")
-print(RECIPE)
+def write_entry():
+    """Save the recipe where the harness expects it, then echo it."""
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target_dir, exist_ok=True)
+    destination = os.path.join(target_dir, "entry.txt")
+    with open(destination, "w", encoding="utf-8") as handle:
+        handle.write(RECIPE + "\n")
+    print(RECIPE)
+
+
+if __name__ == "__main__":
+    write_entry()
